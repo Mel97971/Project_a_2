@@ -1,0 +1,101 @@
+{% extend 'base.html'%}
+
+{% block content %}
+<h1>{{{ canvas.title }}</h1>
+<p>Seed: {{ canvas.seed_hash }}</p>
+
+<div id="canvas_display"> 
+    {% for stroke in strokes %}
+    <div class="stroke" data-color="{{ stroke.color }}">
+            <!--style="position: absolute;
+                top: {{ stroke.id|add:stroke.user.id|divisibleby:100|yesno'30,70'}}%;
+                left: {{ forloop.counter|add:stroke.id|divisibleby:100|yesno:'30,70'}}%;
+                width: {{ stroke.brush_size }}px;
+                height:{{ stroke.brush_size}}px;
+                background_color: {{ srtroke.color }};
+                border-radius: 50%;">-->
+    </div>
+    {% endfor %}
+</div>
+
+{% if user.is_authenticated %}
+<div class="stroke-form">
+    <h3>Add Your Stroke</h3>
+    <form method="post" action={% url'add_stroke' canvas.id %}>
+        {% csrf_token %}
+        <div>
+        {% for color_value, color_name in color_choices %}
+        <label>
+            <input type="radio" name="color" value="{{ color_value }}">
+            {{ color_name }}
+        </label><br>
+        {% endfor %}
+        </div>
+        <button type="submit" class="btn">Paint with Karma</button>
+    </form>
+</div>
+{% endif %}
+<a href="{% url 'home' %}">Back to Galleries</a>
+<!-- ... -->
+<canvas id="karma-canvas" width="800" height="500" style="border:1px solid #ccc;"></canvas>
+
+<script>
+    const canvas = document.getElementById('karma-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Stroke data from server
+    const strokes = new WebSocket(
+    ws://${window.location.host}/ws/canvas/{{ canvas.id }}/
+);
+
+socket.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    drawStroke(data);
+};
+
+function drawStroke(stroke) {
+    ctx.beginPath();
+    ctx.arc(stroke.x, stroke.y, stroke.size, 0, Math.PI * 2);
+    ctx.fillStyle = stroke.color;
+    ctx.fill();
+}
+,
+        {% endfor %}
+    ];
+
+    
+    strokes.forEach(stroke => {
+        ctx.beginPath();
+        ctx.arc(stroke.x * canvas.width / 100, stroke.y * canvas.height / 100, stroke.size, 0, Math.PI * 2);
+        ctx.fillStyle = stroke.color;
+        ctx.fill();
+    });
+</script>
+<!-- ... -->
+
+<style>
+#canvas_display {
+    position: relative;
+    height: 500px;
+    border: 1px solid #ccc;
+    background: ehite;
+    border-radius: 8px;
+}
+.stroke {
+    position: absolute;
+    top: 30%;
+    left: 30%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+.stroke[data-color="#FF4136"] { background-color: #FF4136; }
+.stroke[data-color="#0074D9"] { background-color: #0074D9;}
+.stroke[data-color="#2ECC40"] { background-color: #2ECC40;}
+.stroke[data-color="#FFDC00"] { background-color: #FFDC00;}
+.stroke[data-color="#B10DC9"] { background-color: #B10DC9;}
+</style>
+{% endblock %}
+
+
+

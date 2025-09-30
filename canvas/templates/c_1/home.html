@@ -1,0 +1,31 @@
+{% extend 'base.html'%}
+
+{% block content %}
+<h1>🎨Karma Canvas</h1>
+<p>Paint with your reputation</p>
+
+<div class="actions"> 
+    <!--{% for canvas in canvases %}
+    <div class="canvas-card">
+        <a href="{% url 'canvas_detail'canvas.id %}">
+            <h3>{{ canvas.title }}</h3>
+            <div class="canvas-card"
+                style="backgroun: linear-gradient(to right,
+                    {% for stroke in canvas.strokes.all|slice:':5' %}{{ srtroke.color }}{{ forloop.counter }}0%, {% enfor %}
+                    #eee);height: 100px">
+            </div>
+        </a>
+        <p>Community:{{ canvas.community }}</p>
+    </div>
+    {% endfor %}
+</div>
+<a href="{% url'create_canvas' %}" class="btn">Create New Canvas </a>
+{% endblock %} -->
+    <a href="/admin/" class="btn">Admin Panel</a>
+    <a href="/signup/" class="btn">Sign Up</a>
+</div>
+<div class="canvases">
+    <p>Canvas gallery will apear here...</p>
+</div>
+{% endblock %}
+
